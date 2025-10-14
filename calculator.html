@@ -1,0 +1,104 @@
+<head>
+<title>
+ calculator
+</title>
+
+<style>
+    .calcu {
+  box-shadow: 2px 2px 12px aquamarine;
+  border: 2px solid black;
+  width: 220px;
+  margin: auto;
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.calcu button {
+  width: 40px;
+  height: 40px;
+  margin: 5px;
+  font-size: 150%;
+  cursor: pointer;
+}
+
+input {
+  width: 90%;
+  height: 30px;
+  margin-bottom: 10px;
+  text-align: right;
+  font-size: 18px;
+}
+
+.box {
+  border: 2px solid black;
+  padding: 10px;
+  background-color: #f2f2f2;
+  width: fit-content;
+  margin: auto;
+  border-radius: 8px;
+}
+</style>
+
+</head>
+<body>
+
+<br><br>
+<div class="box">
+<table class="calcu" border="2">
+    <tr>
+<th colspan="4"><input type ="text" id="display" readonly></th>
+</tr>
+<tr>
+<th><button class onclick="cal('/')" >/</button></th>
+<th><button class onclick="cal('*')" >*</button></th>
+<th><button class onclick="cal('-')" id="-" >-</button></th>
+<th><button class onclick="clr()" >clr</button></th>
+</tr>
+<tr>
+    <td><button onclick="cal('7')">7</button></td>
+      <td><button onclick="cal('8')">8</button></td>
+      <td><button onclick="cal('9')">9</button></td>
+      <td rowspan="2"><button onclick="cal('+')">+</button></td>
+    </tr>
+
+<tr>
+
+    <td><button onclick="cal('4')">4</button></td>
+      <td><button onclick="cal('5')">5</button></td>
+      <td><button onclick="cal('6')">6</button></td>
+</tr>
+<tr>
+<td><button onclick="cal('1')">1</button></td>
+      <td><button onclick="cal('2')">2</button></td>
+      <td><button onclick="cal('3')">3</button></td>
+      <td rowspan="2"><button onclick="ans()">=</button></td>
+</tr>
+<tr>
+<td colspan="2"><button onclick="cal('0')">0</button></td>
+      <td><button onclick="cal('.')">.</button></td>
+      </tr>
+
+</table>
+</div>
+<script type="text/javascript">
+    let num="";
+    function cal(val){
+        num+=val;
+        document.getElementById("display").value=num;
+    }
+    function clr() {
+  num = "";
+  document.getElementById("display").value = "";
+}
+function ans() {
+  try {
+    let result = eval(num);
+    document.getElementById("display").value = result;
+    num = result.toString(); // keep result for further operations
+  } catch {
+    document.getElementById("display").value = "Error";
+  }
+}
+</script>
+</body>
